@@ -41,6 +41,16 @@ h1,h2,h3{font-weight:650;letter-spacing:-.015em;text-wrap:balance}
 .pnav-tabs button[aria-selected="true"]{background:var(--w);color:var(--ink);box-shadow:0 1px 2px var(--c3),0 0 0 .5px var(--line2)}
 .pnav-tabs button span{color:var(--mut);font-variant-numeric:tabular-nums;margin-right:6px}
 .pnav-note{font-size:12px;color:var(--mut);white-space:nowrap}
+.pnav-back{flex:none;font-size:13px;font-weight:500;color:var(--mut2);text-decoration:none;white-space:nowrap;padding:4px 0;margin-right:4px}
+.pnav-back:hover{color:var(--ink)}
+.phint{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--ink);color:var(--w);font-size:13px;line-height:1.4}
+.phint p{margin:0;flex:1;min-width:0}
+.phint b{font-weight:650}
+.phint-x{flex:none;height:28px;padding:0 10px;border:0;border-radius:7px;background:rgba(255,255,255,.12);color:var(--w);font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.phint-x:hover{background:rgba(255,255,255,.2)}
+.phint[hidden]{display:none!important}
+.scr-tip{position:absolute;left:50%;top:30px;transform:translateX(-50%);z-index:8;margin:0;padding:6px 12px;max-width:min(640px,calc(100% - 48px));border-radius:8px;background:rgba(12,14,16,.72);color:#F4F2EE;font-size:12px;line-height:1.35;text-align:center;pointer-events:none}
+
 
 /* масштабируемый экран 1440×852 */
 .fit{position:relative;width:100%;overflow:hidden}
@@ -315,6 +325,8 @@ h1,h2,h3{font-weight:650;letter-spacing:-.015em;text-wrap:balance}
   .pnav{height:auto;flex-wrap:wrap;padding:8px 12px;gap:8px}
   .pnav-tabs{order:3;width:100%;margin:0}
   .pnav-note{margin-left:auto}
+  .phint{flex-wrap:wrap;padding:8px 12px}
+  .scr-tip{top:32px;font-size:11px}
 }
 
 /* доп. иконки */
@@ -370,6 +382,7 @@ h1,h2,h3{font-weight:650;letter-spacing:-.015em;text-wrap:balance}
 </head>
 <body>
 <header class="pnav">
+  <a class="pnav-back" href="../">← На сайт</a>
   <div class="pnav-brand"><i aria-hidden="true"><b></b><b></b></i>Стикки</div>
   <nav class="pnav-tabs" role="tablist" aria-label="Экраны прототипа">
     <button role="tab" data-go="1"><span>1</span>Первый запуск</button>
@@ -381,6 +394,10 @@ h1,h2,h3{font-weight:650;letter-spacing:-.015em;text-wrap:balance}
   </nav>
   <span class="pnav-note">Макет · оплата не работает</span>
 </header>
+<div class="phint" id="phint" role="region" aria-label="Как пользоваться макетом">
+  <p><b>Это интерактивный макет приложения для Mac.</b> Вкладки сверху переключают экраны, всё кликается, персонажи следят за курсором.</p>
+  <button type="button" class="phint-x" id="phintX" aria-label="Закрыть подсказку">Закрыть</button>
+</div>
 
 <div class="fit" id="fit">
 <div id="stage">
@@ -406,6 +423,7 @@ h1,h2,h3{font-weight:650;letter-spacing:-.015em;text-wrap:balance}
 
   <!-- 1. ОНБОРДИНГ -->
   <section class="scr" data-s="1" aria-label="Первый запуск">
+    <p class="scr-tip">Что попробовать здесь: подвигайте мышью, пройдите шаги справа и кликните по Mochi.</p>
     <div class="ob-ring" id="obRing" hidden></div>
     <button class="dst ob-mochi" id="obMochi" aria-label="Mochi">
       <span class="stk" data-char="mochi"></span>
@@ -469,6 +487,7 @@ h1,h2,h3{font-weight:650;letter-spacing:-.015em;text-wrap:balance}
 
   <!-- 2. НОВЫЙ СТИКЕР -->
   <section class="scr" data-s="2" aria-label="Новый стикер">
+    <p class="scr-tip">Что попробовать здесь: выберите персонажа и что открывать, программу, папку или ссылку.</p>
     <div class="win w-new" role="dialog" aria-labelledby="nsTitle">
       <div class="win-t"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="nsTitle">Новый стикер</span></div>
       <div class="ns">
@@ -532,6 +551,7 @@ h1,h2,h3{font-weight:650;letter-spacing:-.015em;text-wrap:balance}
 
   <!-- 3. МЕНЮ -->
   <section class="scr" data-s="3" aria-label="Меню в строке меню">
+    <p class="scr-tip">Что попробовать здесь: клик по значку Стикки в строке меню, правый клик по стикеру, «Спрятать всех».</p>
     <button class="dst m-st1" style="--s:118px" data-ctx="mochi"><span class="stk" data-char="mochi"></span><span class="dst-l">Telegram</span></button>
     <button class="dst m-st2" style="--s:118px" data-ctx="boxy"><span class="stk" data-char="boxy"></span><span class="dst-l">Музыка</span><span class="dst-sel" aria-hidden="true"></span></button>
     <button class="dst m-st3" style="--s:118px" data-ctx="fuzz"><span class="stk" data-char="fuzz"></span><span class="dst-l">Проекты</span></button>
@@ -577,6 +597,7 @@ h1,h2,h3{font-weight:650;letter-spacing:-.015em;text-wrap:balance}
 
   <!-- 4. PRO -->
   <section class="scr" data-s="4" aria-label="Стикки Pro">
+    <p class="scr-tip">Что попробовать здесь: переключите тариф 990 или 1 490 ₽ и нажмите «Оплатить». Оплата не работает.</p>
     <div class="win w-pro" role="dialog" aria-labelledby="proTitle">
       <div class="win-t"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Стикки Pro</span></div>
       <div class="pro">
@@ -618,6 +639,7 @@ h1,h2,h3{font-weight:650;letter-spacing:-.015em;text-wrap:balance}
 
   <!-- 5. НАСТРОЙКИ -->
   <section class="scr" data-s="5" aria-label="Настройки">
+    <p class="scr-tip">Что попробовать здесь: включите уведомления, чтобы увидеть запрос «Универсального доступа».</p>
     <div class="win w-set" role="dialog" aria-labelledby="setTitle">
       <div class="win-t"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="setTitle">Настройки</span></div>
       <div class="set">
@@ -682,6 +704,7 @@ h1,h2,h3{font-weight:650;letter-spacing:-.015em;text-wrap:balance}
 
   <!-- 6. АНИМАЦИЯ ОТКРЫТИЯ -->
   <section class="scr" data-s="6" aria-label="Анимация открытия">
+    <p class="scr-tip">Что попробовать здесь: нажмите «Проиграть» или кликните по персонажу, самолётик полетит.</p>
     <div class="win w-anim" role="dialog" aria-labelledby="anTitle">
       <div class="win-t"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="anTitle">Анимация открытия</span></div>
       <div class="an">
@@ -1023,6 +1046,14 @@ window.STIKKI_CHARS={"mochi":{"idle":{"t":"translate(256 405) rotate(0) scale(0.
   $('#anPlay').addEventListener('click', () => anim.play());
   $('#anChar').addEventListener('click', () => anim.play());
   for (const b of $$('[data-an]')) b.addEventListener('click', () => { press(b.parentElement, b); anim.mode = b.dataset.an; anim.render(0); });
+
+  /* подсказка макета */
+  const hint = $('#phint');
+  try { if (sessionStorage.getItem('stk-hint') === 'off' && hint) hint.hidden = true; } catch (e) {}
+  if ($('#phintX')) $('#phintX').addEventListener('click', () => {
+    hint.hidden = true;
+    try { sessionStorage.setItem('stk-hint', 'off'); } catch (e) {}
+  });
 
   /* старт */
   obSet(1);
