@@ -222,6 +222,12 @@ h1,h2,h3{font-weight:650;letter-spacing:-.015em;text-wrap:balance}
 .pro-cast .stk{width:96px;aspect-ratio:1}
 .pro-cast .stk:nth-child(4),.pro-cast .stk:nth-child(5){margin-top:-22px}
 .pro-r{padding:22px 24px;display:flex;flex-direction:column;overflow:auto}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.plans button{text-align:left;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--w);font:inherit;cursor:pointer;line-height:1.25}
+.plans button b{display:block;font-size:13px;font-weight:650}
+.plans button span{display:block;margin-top:2px;font-size:12px;color:var(--mut2)}
+.plans button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.plan-extra{margin:0 0 10px;font-size:12px;color:var(--mut2)}
 .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .price b{font-size:34px;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .price span{color:var(--mut2);font-size:13px}
@@ -583,7 +589,12 @@ h1,h2,h3{font-weight:650;letter-spacing:-.015em;text-wrap:balance}
           </div>
         </div>
         <div class="pro-r">
-          <div class="price"><b>990 ₽</b><span>разово, навсегда, без подписки</span><span class="tag tag-stub">цена не окончательная</span></div>
+          <div class="plans" role="group" aria-label="Тариф">
+            <button type="button" aria-pressed="true" data-plan="990"><b>Основная</b><span>990 ₽ разово</span></button>
+            <button type="button" aria-pressed="false" data-plan="1490"><b>Расширенная</b><span>1 490 ₽ разово, с двумя паками</span></button>
+          </div>
+          <div class="price"><b id="proSum">990 ₽</b><span>разово, навсегда, без подписки</span><span class="tag tag-stub">цена не окончательная</span></div>
+          <p class="plan-extra" id="proExtra" hidden>Включая два пака персонажей и анимаций.</p>
           <ul class="feat">
             <li><i aria-hidden="true"></i><span>Стикеры без ограничения</span><small>в бесплатной 3</small></li>
             <li><i aria-hidden="true"></i><span>Все 5 персонажей</span><small>в бесплатной 2</small></li>
@@ -597,7 +608,7 @@ h1,h2,h3{font-weight:650;letter-spacing:-.015em;text-wrap:balance}
             <button aria-pressed="false"><span class="pi pi-qr" aria-hidden="true"></span><span><b>СБП</b><span>QR-код или ссылка в банк</span></span></button>
           </div>
           <div class="pay-mail"><label for="payMail">Почта для ключа лицензии</label><input class="fld" id="payMail" type="email" placeholder="you@mail.ru" autocomplete="email"></div>
-          <div class="pay-go"><button class="btn btn-pri btn-lg" id="payBtn">Оплатить 990 ₽</button><p>Ключ придёт на почту. Покупка привязана к ключу, а не к версии приложения.</p></div>
+          <div class="pay-go"><button class="btn btn-pri btn-lg" id="payBtn">Оплатить 990 ₽</button><p>Ключ придёт на почту. Покупка привязана к ключу, а не к версии приложения. Отдельные паки: от 290 до 390 ₽.</p></div>
           <p class="pay-msg" id="payMsg" role="status" hidden>Это макет: оплата не подключена, деньги не списываются.</p>
           <div class="pro-links"><button class="btn-link">Восстановить покупку</button><button class="btn-link">Ввести ключ</button><span>Возврат в течение 14 дней <span class="tag tag-stub">условия уточняются</span></span></div>
         </div>
@@ -933,6 +944,13 @@ window.STIKKI_CHARS={"mochi":{"idle":{"t":"translate(256 405) rotate(0) scale(0.
   }
 
   /* ---------- 4. Pro ---------- */
+  for (const b of $$('.plans button')) b.addEventListener('click', () => {
+    press(b.parentElement, b);
+    const ext = b.dataset.plan === '1490';
+    $('#proSum').textContent = ext ? '1 490 ₽' : '990 ₽';
+    $('#payBtn').textContent = ext ? 'Оплатить 1 490 ₽' : 'Оплатить 990 ₽';
+    $('#proExtra').hidden = !ext;
+  });
   for (const b of $$('.pay button')) b.addEventListener('click', () => press(b.parentElement, b));
   $('#payBtn').addEventListener('click', () => { $('#payMsg').hidden = false; });
 
